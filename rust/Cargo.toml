@@ -20,6 +20,9 @@ include = ["/benches", "/src", "/README.md"]
 default-target = "x86_64-unknown-linux-gnu"
 targets = []
 
+[features]
+test-worker-close = []
+
 [dependencies]
 async-channel = "2.5.0"
 async-executor = "1.14.1"
