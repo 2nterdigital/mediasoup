@@ -4,11 +4,11 @@
 
 - Fork: `git@github.com:2nterdigital/mediasoup.git`
 - Upstream: `https://github.com/versatica/mediasoup.git`
-- Upstream release tag: `rust-0.28.1`
-- Annotated tag object: `2f15d8f70ba7f76ba93526140d74fae76a0445a6`
-- Release commit: `618400f080905a840e8bcaab7084f43c6228f150`
-- Package: `mediasoup 0.28.1`
-- Coupled packages: `mediasoup-sys 0.18.1`, `mediasoup-types 0.5.0`
+- Upstream release tag: `rust-0.36.0`
+- Annotated tag object: `db1de8064e1adb5c220c508ee6bbdbc34b4a3d97`
+- Release commit: `72533f1a49347232107113cee870f78fa1789059`
+- Package: `mediasoup 0.36.0`
+- Coupled packages: `mediasoup-sys 0.27.0`, `mediasoup-types 0.10.0`
 - License: ISC
 
 Consumers must pin the fork with a complete commit SHA. A branch name is a
@@ -44,8 +44,8 @@ The library does this on its own in `AudioLevelObserver` (`Volumes`) and
 handles to the application and drop them before returning, so they are the last
 handles whenever the application releases its own while the callback runs; an
 application callback that releases an entity does the same. Present upstream
-since `rust-0.10.0` and not fixed as of `v3` at
-`1d5fbdf085ef644bb7585bce5c52765dd165b78c` (2026-09-21).
+since `rust-0.10.0` and not fixed as of `rust-0.36.0` or `v3` at
+`79a9f55d` (2026-12-11).
 
 - `rust/src/worker/common.rs`: `call_callbacks_with_single_value()` takes a
   snapshot of the target's callbacks and releases the mutex before calling
@@ -84,15 +84,20 @@ the `EventHandlers` mutex; the tests stay valid either way.
 
 ## Lines and releases
 
-- This line, `rust-0.28.1-patched`, is the maintained one. A release is a tag
-  `2nt-rust-0.28.1-pN` on it; consumers pin the full commit SHA of a tag. The
+- This line, `rust-0.36.0-patched`, is the maintained one. A release is a tag
+  `2nt-rust-0.36.0-pN` on it; consumers pin the full commit SHA of a tag. The
   name must not match `rust-X.Y.Z`, which triggers the upstream crate publish
   workflow.
 - Released so far: `2nt-rust-0.28.1-p1` (notification dispatch deadlock fix),
   `2nt-rust-0.28.1-p2` (worker registry lock re-entry fix and its close seam,
   cherry-picked from `codex/issue-18-worker-close-seam`, which was based on the
   retired 0.27.0 line), `2nt-rust-0.28.1-p3` (worker resource usage: per-worker-thread CPU via
-  `uv_getrusage_thread()` - ech0-media issue #130).
+  `uv_getrusage_thread()` - ech0-media issue #130), all on the retired
+  `rust-0.28.1-patched` line.
+- `2nt-rust-0.36.0-p4`: the same p1-p3 commits cherry-picked onto upstream
+  `rust-0.36.0`. Only `worker/src/Worker.cpp` conflicted (upstream rewrote the
+  comments of `FillBufferResourceUsage`, not its logic); the fork's version was
+  kept. `rust-0.28.1-patched` is no longer maintained.
 - `edumeet-rust-0.27.0` (`71ac8c8ebc15139cd78fd2bbd6550433c9d93bcd`) carries the
   resource-usage API only, does not have the deadlock fix and is no longer
   maintained. The resource-usage commit here is cherry-picked from it.
@@ -174,5 +179,5 @@ cargo check -p mediasoup --lib
 cargo clippy -p mediasoup --all-targets -- -D warnings
 cargo fmt --all -- --check
 git diff --check
-git diff --name-status 618400f080905a840e8bcaab7084f43c6228f150...HEAD
+git diff --name-status 72533f1a49347232107113cee870f78fa1789059...HEAD
 ```
